@@ -1,0 +1,128 @@
+{
+  "microserviceId" : "6a7e0d59254dc050c6999848",
+  "mocks" : [ {
+    "id" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+    "microserviceId" : "6a7e0d59254dc050c6999848",
+    "specMetadataId" : "6a7e0dfbe3a11656ce5357e7",
+    "apiSpecName" : "Feature Flag Service",
+    "name" : "mock-feature-flag-service",
+    "mockServiceName" : "mock-feature-flag-service",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-1353efde",
+    "responseLatencyMs" : 0,
+    "mockUrl" : "mock-1353efde",
+    "isPrivate" : true,
+    "delayMs" : 0,
+    "requestCount" : 6,
+    "createdAt" : "2026-08-13T18:33:53.481Z",
+    "updatedAt" : "2026-08-13T18:33:56.963Z",
+    "endpoints" : [ {
+      "id" : "c334318f-e55d-4e73-be42-4d831ca831fa",
+      "mockId" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+      "path" : "/environments/{environmentKey}/overrides",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "[{\"flagKey\":\"checkout-v2-enabled\",\"environmentKey\":\"staging\",\"value\":\"true\",\"reason\":\"Enabled for QA regression run\",\"updatedBy\":\"qa.lead@probestack.io\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}]",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T18:33:53.546Z",
+      "updatedAt" : "2026-08-13T18:33:53.546Z"
+    }, {
+      "id" : "f4a5a222-1739-4957-b36d-725055a4eff8",
+      "mockId" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+      "path" : "/evaluate",
+      "method" : "POST",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"projectKey\":\"forgesphere-web\",\"environmentKey\":\"production\",\"evaluatedAt\":\"2024-01-01T00:00:00Z\",\"flags\":{\"checkout-v2-enabled\":\"true\",\"new-search-ranking\":\"false\"}}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"projectKey\":\"forgesphere-web\",\"environmentKey\":\"production\",\"context\":{\"userId\":\"cust-88213\",\"country\":\"US\",\"plan\":\"PRO\"}}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T18:33:53.538Z",
+      "updatedAt" : "2026-08-13T18:33:53.538Z"
+    }, {
+      "id" : "5ffb5759-1a93-426c-918d-489473521475",
+      "mockId" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+      "path" : "/flags",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "[{\"key\":\"checkout-v2-enabled\",\"projectKey\":\"forgesphere-web\",\"name\":\"Checkout v2\",\"description\":\"Serves the redesigned checkout flow\",\"valueType\":\"BOOLEAN\",\"defaultValue\":\"false\",\"rolloutPercentage\":25,\"targetingRules\":[{\"attribute\":\"country\",\"operator\":\"IN\",\"values\":[\"US\",\"CA\"],\"serveValue\":\"true\"}],\"tags\":[\"checkout\",\"experiment\"],\"archived\":false,\"updatedAt\":\"2024-01-01T00:00:00Z\"}]",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T18:33:53.505Z",
+      "updatedAt" : "2026-08-13T18:33:53.505Z"
+    }, {
+      "id" : "2f601cb2-d459-4b50-9b7a-a0d0be53c7ac",
+      "mockId" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+      "path" : "/flags",
+      "method" : "POST",
+      "responseStatus" : 201,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"key\":\"checkout-v2-enabled\",\"projectKey\":\"forgesphere-web\",\"name\":\"Checkout v2\",\"description\":\"Serves the redesigned checkout flow\",\"valueType\":\"BOOLEAN\",\"defaultValue\":\"false\",\"rolloutPercentage\":25,\"targetingRules\":[{\"attribute\":\"country\",\"operator\":\"IN\",\"values\":[\"US\",\"CA\"],\"serveValue\":\"true\"}],\"tags\":[\"checkout\",\"experiment\"],\"archived\":false,\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"key\":\"checkout-v2-enabled\",\"projectKey\":\"forgesphere-web\",\"name\":\"Checkout v2\",\"description\":\"string\",\"valueType\":\"BOOLEAN\",\"defaultValue\":\"false\",\"tags\":[\"string\"]}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T18:33:53.514Z",
+      "updatedAt" : "2026-08-13T18:33:53.514Z"
+    }, {
+      "id" : "5dc252b6-becf-4854-b88f-ca97ba5505d6",
+      "mockId" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+      "path" : "/flags/{flagKey}",
+      "method" : "DELETE",
+      "responseStatus" : 204,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T18:33:53.530Z",
+      "updatedAt" : "2026-08-13T18:33:53.530Z"
+    }, {
+      "id" : "fd0df719-84ca-4840-a0ca-97d89977d768",
+      "mockId" : "3dfd32ad-7a28-4a33-9e55-acda0d1c7a7a",
+      "path" : "/flags/{flagKey}",
+      "method" : "PUT",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"key\":\"checkout-v2-enabled\",\"projectKey\":\"forgesphere-web\",\"name\":\"Checkout v2\",\"description\":\"Serves the redesigned checkout flow\",\"valueType\":\"BOOLEAN\",\"defaultValue\":\"false\",\"rolloutPercentage\":25,\"targetingRules\":[{\"attribute\":\"country\",\"operator\":\"IN\",\"values\":[\"US\",\"CA\"],\"serveValue\":\"true\"}],\"tags\":[\"checkout\",\"experiment\"],\"archived\":false,\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"name\":\"string\",\"description\":\"string\",\"defaultValue\":\"true\",\"rolloutPercentage\":50,\"targetingRules\":[{\"attribute\":\"country\",\"operator\":\"IN\",\"values\":[\"US\",\"CA\"],\"serveValue\":\"true\"}],\"archived\":false}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T18:33:53.522Z",
+      "updatedAt" : "2026-08-13T18:33:53.522Z"
+    } ]
+  } ]
+}

@@ -1,0 +1,196 @@
+{
+  "info" : {
+    "name" : "feature-flag-service Postman Collection",
+    "description" : "Runtime feature toggles with targeting rules, percentage rollouts, and per-environment overrides.\nThis API is used as the source specification to automatically generate\nan API Gateway proxy (Kong or Apigee) with routing, authentication,\nrate limiting, and caching policies.\n\n\nOpenAPI version: 1.0.0",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth" : {
+    "type" : "bearer",
+    "bearer" : [ {
+      "key" : "token",
+      "value" : "{{accessToken}}",
+      "type" : "string"
+    } ]
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "https://gateway.probestack.io/flags/v1",
+    "type" : "string",
+    "description" : "Override with the base URL of the deployed Apigee proxy."
+  }, {
+    "key" : "accessToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "projectKey",
+    "value" : "",
+    "type" : "string",
+    "description" : "Project the flags belong to"
+  }, {
+    "key" : "archived",
+    "value" : "",
+    "type" : "string",
+    "description" : "Include archived flags"
+  }, {
+    "key" : "tag",
+    "value" : "",
+    "type" : "string",
+    "description" : "Filter by flag tag"
+  }, {
+    "key" : "flagKey",
+    "value" : "",
+    "type" : "string",
+    "description" : "Unique flag key within the project"
+  }, {
+    "key" : "environmentKey",
+    "value" : "",
+    "type" : "string"
+  } ],
+  "item" : [ {
+    "name" : "List feature flags",
+    "request" : {
+      "method" : "GET",
+      "description" : "List feature flags\n\nResponses:\n- 200: Flags fetched successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/flags?projectKey={{projectKey}}&archived={{archived}}&tag={{tag}}",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "flags" ],
+        "query" : [ {
+          "key" : "projectKey",
+          "value" : "{{projectKey}}",
+          "disabled" : false,
+          "description" : "Project the flags belong to"
+        }, {
+          "key" : "archived",
+          "value" : "{{archived}}",
+          "disabled" : true,
+          "description" : "Include archived flags"
+        }, {
+          "key" : "tag",
+          "value" : "{{tag}}",
+          "disabled" : true,
+          "description" : "Filter by flag tag"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Create a feature flag",
+    "request" : {
+      "method" : "POST",
+      "description" : "Create a feature flag\n\nResponses:\n- 201: Flag created successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 409: A flag with this key already exists in the project\n- 500: Internal server error.",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/flags",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "flags" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Update a feature flag",
+    "request" : {
+      "method" : "PUT",
+      "description" : "Update a feature flag\n\nResponses:\n- 200: Flag updated successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/flags/:flagKey",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "flags", ":flagKey" ],
+        "variable" : [ {
+          "key" : "flagKey",
+          "value" : "{{flagKey}}",
+          "description" : "Unique flag key within the project"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Archive a feature flag",
+    "request" : {
+      "method" : "DELETE",
+      "description" : "Archive a feature flag\n\nResponses:\n- 204: Flag archived successfully (no content)\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/flags/:flagKey",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "flags", ":flagKey" ],
+        "variable" : [ {
+          "key" : "flagKey",
+          "value" : "{{flagKey}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Evaluate flags for a context",
+    "request" : {
+      "method" : "POST",
+      "description" : "Evaluate flags for a context\n\nResponses:\n- 200: Flags evaluated successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 500: Internal server error.",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/evaluate",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "evaluate" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "List environment overrides",
+    "request" : {
+      "method" : "GET",
+      "description" : "List environment overrides\n\nResponses:\n- 200: Overrides fetched successfully\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/environments/:environmentKey/overrides",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "environments", ":environmentKey", "overrides" ],
+        "variable" : [ {
+          "key" : "environmentKey",
+          "value" : "{{environmentKey}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  } ]
+}
